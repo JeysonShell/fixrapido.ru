@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Панель мастера</h1>
+
+<div class="table-wrap card">
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Клиент</th>
+        <th>Телефон</th>
+        <th>Адрес</th>
+        <th>Проблема</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for req in requests %}
+        <tr>
+            <td>{{ req["id"] }}</td>
+            <td>{{ req["client_name"] }}</td>
+            <td>{{ req["phone"] }}</td>
+            <td>{{ req["address"] }}</td>
+            <td>{{ req["problem_text"] }}</td>
+            <td>{{ status_labels.get(req["status"], req["status"]) }}</td>
+            <td>
+                {% if req["status"] == "assigned" %}
+                <form method="post" action="{{ url_for('main.take_request', request_id=req['id']) }}" class="inline-form">
+                    <button type="submit">Взять в работу</button>
+                </form>
+                {% endif %}
+                {% if req["status"] == "in_progress" %}
+                <form method="post" action="{{ url_for('main.complete_request', request_id=req['id']) }}" class="inline-form">
+                    <button type="submit">Завершить</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

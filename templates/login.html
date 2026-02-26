@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-container">
+<h1>Вход для сотрудников</h1>
+<form method="post" class="card">
+    <label for="username">Логин</label>
+    <input id="username" name="username" autocomplete="username" required>
+
+    <label for="password">Пароль</label>
+    <input id="password" type="password" name="password" autocomplete="current-password" required>
+
+    <button type="submit">Войти</button>
+</form>
+
+<section class="card">
+    <h2>Тестовые данные</h2>
+    <p>Используйте эти учетные записи только для проверки приложения.</p>
+    <ul>
+        <li>Администратор: <code>admin</code> / <code>admin123</code></li>
+        <li>Диспетчер: <code>dispatcher</code> / <code>dispatcher123</code></li>
+        <li>Мастер Иван: <code>ivan</code> / <code>ivan123</code></li>
+        <li>Мастер Петр: <code>petr</code> / <code>petr123</code></li>
+    </ul>
+</section>
+</div>
+{% endblock %}

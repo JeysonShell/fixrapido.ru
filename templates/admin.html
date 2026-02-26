@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Панель администратора</h1>
+
+<section class="card">
+    <h2>Добавить пользователя</h2>
+    <form method="post" action="{{ url_for('main.create_user') }}" class="grid-form">
+        <div>
+            <label for="name">Имя</label>
+            <input id="name" name="name" required>
+        </div>
+        <div>
+            <label for="username">Логин</label>
+            <input id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Пароль</label>
+            <input id="password" name="password" required>
+        </div>
+        <div>
+            <label for="role">Роль</label>
+            <select id="role" name="role" required>
+                {% for role in roles %}
+                    <option value="{{ role }}">{{ "Диспетчер" if role == "dispatcher" else "Мастер" }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="full-width">
+            <button type="submit">Создать пользователя</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Сотрудники</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Логин</th>
+                <th>Роль</th>
+                <th>Управление</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user["id"] }}</td>
+                    <td>{{ user["name"] }}</td>
+                    <td>{{ user["username"] }}</td>
+                    <td>
+                        {% if user["is_admin"] == 1 %}
+                            Администратор
+                        {% elif user["role"] == "dispatcher" %}
+                            Диспетчер
+                        {% else %}
+                            Мастер
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user["is_admin"] == 0 %}
+                        <form method="post" action="{{ url_for('main.update_user_role', user_id=user['id']) }}" class="inline-form">
+                            <select name="role" required onchange="this.form.submit()">
+                                <option value="dispatcher" {% if user["role"] == "dispatcher" %}selected{% endif %}>Диспетчер</option>
+                                <option value="master" {% if user["role"] == "master" %}selected{% endif %}>Мастер</option>
+                            </select>
+                        </form>
+                        <form method="post" action="{{ url_for('main.delete_user', user_id=user['id']) }}" class="inline-form">
+                            <button type="submit" class="danger">Удалить</button>
+                        </form>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

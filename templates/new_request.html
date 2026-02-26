@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-container">
+<h1>Создание заявки</h1>
+<form method="post" class="card">
+    <label for="clientName">Клиент</label>
+    <input id="clientName" name="clientName" required>
+
+    <label for="phone">Телефон</label>
+    <input id="phone" name="phone" required>
+
+    <label for="address">Адрес</label>
+    <input id="address" name="address" required>
+
+    <label for="problemText">Описание проблемы</label>
+    <textarea id="problemText" name="problemText" rows="4" required></textarea>
+
+    <button type="submit">Создать</button>
+</form>
+</div>
+{% endblock %}

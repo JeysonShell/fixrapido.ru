@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FixRapido</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <nav class="topbar-nav">
+        {% if not g.user %}
+            <a href="{{ url_for('main.create_request') }}">Создать заявку</a>
+        {% endif %}
+        {% if g.user and g.user["is_admin"] == 1 %}
+            <a href="{{ url_for('main.admin_dashboard') }}">Панель администратора</a>
+        {% endif %}
+        {% if g.user and g.user["role"] == "dispatcher" and g.user["is_admin"] == 0 %}
+            <a href="{{ url_for('main.dispatcher_dashboard') }}">Панель диспетчера</a>
+        {% endif %}
+        {% if g.user and g.user["role"] == "master" %}
+            <a href="{{ url_for('main.master_dashboard') }}">Панель мастера</a>
+        {% endif %}
+    </nav>
+    <div>
+        {% if g.user %}
+            <span class="user-chip">
+                {{ g.user["name"] }}
+                (
+                {% if g.user["is_admin"] == 1 %}
+                    администратор
+                {% elif g.user["role"] == "dispatcher" %}
+                    диспетчер
+                {% else %}
+                    мастер
+                {% endif %}
+                )
+            </span>
+            <form method="post" action="{{ url_for('main.logout') }}" class="inline">
+                <button type="submit">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('main.login') }}">Войти</a>
+        {% endif %}
+    </div>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

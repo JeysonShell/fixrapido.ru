@@ -1,0 +1,277 @@
+:root {
+    --md-bg: #f5f7fb;
+    --md-surface: #ffffff;
+    --md-primary: #1976d2;
+    --md-primary-hover: #1565c0;
+    --md-on-primary: #ffffff;
+    --md-border: #d7dde7;
+    --md-text: #1a1f2b;
+    --md-text-secondary: #5e687a;
+    --md-danger: #c62828;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    color: var(--md-text);
+    background: var(--md-bg);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: var(--md-surface);
+    border-bottom: 1px solid var(--md-border);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.topbar a {
+    text-decoration: none;
+    color: var(--md-primary);
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.topbar a:hover {
+    background: #e9f2fd;
+}
+
+.container {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px 24px;
+}
+
+h1, h2 {
+    margin-top: 0;
+}
+
+.card {
+    background: var(--md-surface);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(30, 42, 65, 0.08);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.auth-container {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: var(--md-text-secondary);
+    margin-bottom: 6px;
+}
+
+input, textarea, select {
+    width: 100%;
+    border: 1px solid var(--md-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    background: #fff;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--md-primary-hover);
+}
+
+button.danger {
+    background: var(--md-danger);
+}
+
+button.secondary-btn {
+    background: #edf1f7;
+    color: var(--md-text);
+}
+
+button.secondary-btn:hover {
+    background: #dde5f2;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid var(--md-border);
+    padding: 10px 8px;
+    vertical-align: top;
+    text-align: left;
+}
+
+th {
+    color: var(--md-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+}
+
+.flashes li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.flashes .success {
+    background: #e4f7ed;
+}
+
+.flashes .error {
+    background: #fdebec;
+}
+
+.inline {
+    display: inline;
+}
+
+.inline-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 8px 8px 0;
+}
+
+.inline-form select,
+.inline-form button {
+    margin-bottom: 0;
+}
+
+.user-chip {
+    font-size: 14px;
+    color: var(--md-text-secondary);
+    margin-right: 10px;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 10px 16px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 30, 45, 0.35);
+    z-index: 20;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 21;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--md-surface);
+    border-radius: 14px;
+    box-shadow: 0 14px 30px rgba(28, 38, 58, 0.24);
+    padding: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.modal.hidden,
+.modal-backdrop.hidden {
+    display: none !important;
+}
+
+.actions-cell .actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.actions-cell .inline-form {
+    margin: 0;
+}
+
+.actions-cell button {
+    width: 100%;
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 12px;
+    }
+
+    .container {
+        margin-top: 14px;
+        padding: 0 10px 16px;
+    }
+
+    .grid-form {
+        grid-template-columns: 1fr;
+    }
+
+    .inline-form {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .auth-container {
+        max-width: 100%;
+    }
+}
